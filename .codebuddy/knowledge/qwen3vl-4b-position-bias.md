@@ -4,7 +4,8 @@ Findings from the user's mesh part-importance comparison task (2026-08): judging
 sub-parts of a whole 3D mesh is more important, by feeding multi-view renders to Qwen3-VL and
 asking for an A/B verdict. Symptom observed on `Qwen3-VL-4B-Instruct` (local vLLM offline setup,
 conda env `Qwen3VL`); generalizes to small-VLM comparison/judgment prompts. Companion to the
-serving/weights notes in this directory.
+serving/weights notes in this directory. The full LoRA debiasing runbook (dataset build →
+training → serving → eval) is in `qwen3vl-4b-lora-debias-training.md`.
 
 ---
 
@@ -59,33 +60,72 @@ as unreliable for this task.
 ### 2026-08-19 update — Qwen3-VL-8B-Instruct-FP8 does NOT fix it (replay experiment)
 
 Replayed the exact dumped payloads (images + `_COMPARE_PROMPT`, temp 0, same OpenAI request
-format) against the 8B FP8 server (`/mnt/c/tmp/replay_swap_test.py`, results in
-`/mnt/c/tmp/vlm_swap_replay_8b/`):
+format) against the 8B FP8 server (`/mnt/e/GitHub/Qwen3-VL/debias/code/replay_swap_test.py`, results in
+`/mnt/e/GitHub/Qwen3-VL/debias/results/swap_replay_8b/`):
 
 | Model | Payloads | Swap-consistency | Slot-A win rate |
 |---|---|---|---|
-| Qwen3-VL-4B (bf16) | `vlm_dump_cmp` (171 calls, single dir) | n/a | 55.0% (≈ chance — verdict decoupled from content) |
+| Qwen3-VL-4B (bf16) | `vlm_dump_cmp` (171 calls, single dir) | n/a | 55.0%* |
 | **Qwen3-VL-8B-FP8** | same 4B payloads | n/a | **93.6%** |
 | **Qwen3-VL-8B-FP8** | `vlm_dump_kimi_cloth_cmp` (186 pairs, both dirs) | **14.0%** | 93.0% |
 | Kimi (K2.5-class) | same cloth pairs | **91.9%** | 52.6% |
 
-Three takeaways:
-1. **8B is *worse* than 4B on this task, not better** — on identical inputs its primacy bias is
-   near-absolute (93% first-slot), where the 4B was ~random. "Bigger model" is not the variable
-   that matters; Kimi's swap-consistency comes from training, not scale. The earlier "resolved by
-   a stronger model" note means *Kimi specifically*, not any larger checkpoint.
-2. **The bias infects perception, not just the verdict**: in both directions of a pair the 8B
-   describes *slot A* as "the main torso/central structure" — the `observe` field flips with
-   position. It's not "right description, wrong verdict"; the description is slot-anchored.
-3. **When the 8B IS swap-consistent, it's right**: 96.2% agreement with Kimi on the 26 consistent
-   pairs. The evidence term exists but loses to the prior 86% of the time.
-4. Practical consequence for the addon: with the 8B backend, `rank_swap_check` would flag ~86%
-   of pairs as disagreements and fall back to face-count — VLM ranking is effectively disabled.
-   Keep Kimi (or another swap-consistent model) as the ranking backend.
+*The 55% figure came from a different dump set (different character/run) and is NOT
+comparable — see the 2026-08-20 correction below.
 
-Caveat: FP8-vs-bf16 confound not isolated (8B bf16 doesn't fit on 16 GB). But a uniform
-precision drop shouldn't selectively amplify a *position* prior — more likely this is the 8B
-Instruct checkpoint's inherent behavior on A/B judgment prompts.
+Still-valid observations from that experiment:
+- **The bias infects perception, not just the verdict**: in both directions of a pair the 8B
+  describes *slot A* as "the main torso/central structure" — the `observe` field flips with
+  position. Mitigation #4 (evidence-before-verdict format) can't help; the "evidence" is
+  slot-anchored.
+- **When the 8B IS swap-consistent, it's right**: 96.2% agreement with Kimi on the 26
+  consistent pairs. The evidence term exists but loses to the prior ~86% of the time.
+- Practical consequence for the addon: with the 8B backend, `rank_swap_check` would flag ~86%
+  of pairs as disagreements and fall back to face-count — VLM ranking effectively disabled.
+- FP8-vs-bf16 confound not isolated, but a uniform precision drop shouldn't selectively
+  amplify a *position* prior.
+
+### 2026-08-20 correction + LoRA distillation experiment
+
+Controlled both-direction replay of the base 4B on the SAME cloth payloads shows the 4B is
+just as biased as the 8B — "8B worse than 4B" was a cross-dataset artifact:
+
+| Model | Swap-consistency (30 held-out pairs) | Slot-A wins |
+|---|---|---|
+| Qwen3-VL-4B base | 13.3% | 93.3% |
+| Qwen3-VL-8B-FP8 (train-set replay, 186 pairs) | 14.0% | 93.0% |
+
+**4B and 8B are equally position-biased (~93% slot-A).** Scale within Qwen3-VL doesn't move
+the prior; Kimi's 91.9% consistency comes from training, not size.
+
+**LoRA distillation (Kimi teacher → 4B) works, partially.** Dataset: 171 Kimi-consistent
+pairs × both orders = 342 order-balanced examples (141 train pairs / 30 held out), built by
+`/mnt/e/GitHub/Qwen3-VL/debias/code/build_debias_dataset.py` from `vlm_dump_kimi_cloth_cmp`. Training: LoRA r=32
+(q/k/v/o_proj), 3 epochs, lr 1e-4, bf16, batch 1 × accum 16, images capped at 768×768-equiv,
+sdpa (no flash-attn in env), `qwen-vl-finetune/scripts/sft_qwen3_4b_lora_debias.sh` (~1.7 h
+on the RTX 5080, 15.8 GB VRAM). Held-out eval (`/mnt/e/GitHub/Qwen3-VL/debias/code/eval_debias_heldout.py`):
+
+| Checkpoint | Swap-consistency | Slot-A | Kimi-agree (consistent) |
+|---|---|---|---|
+| base | 13.3% | 93.3% | 100% |
+| epoch 1 (d18) | **46.7%** | 76.7% | 100% |
+| epoch 2 (d36) | 46.7% | 76.7% | 100% |
+| epoch 3 (d54) | 46.7% | 76.7% | 100% |
+
+Takeaways:
+1. **One epoch triples consistency** (13% → 47%) and cuts the position prior by a third;
+   epochs 2-3 add nothing (converged at epoch 1, loss plateaued ~0.87).
+2. **When the model escapes position, it matches the teacher 100%** — the distilled signal is
+   correct, just not yet strong enough to win every time.
+3. Bottleneck is **data, not training**: 282 examples from ONE character. Next levers:
+   more characters through the addon+Kimi pipeline; wider LoRA targets (gate/up, merger).
+4. Framework patches needed in this env (torch 2.11, no flash-attn): lazy flash_attn import
+   in `qwenvl/train/trainer.py`, `attn_implementation="sdpa"` in `train_qwen.py`.
+5. vLLM serving of adapters: `--enable-lora --max-lora-rank 32` (default rank cap is 16)
+   with `--lora-modules name=path`; base + all checkpoints servable simultaneously.
+
+Env note: peft 0.20 installed into conda `Qwen3VL`; training runs in the same env as vLLM
+(transformers 5.14.1 works with the framework after the two patches above).
 
 ---
 

@@ -203,4 +203,6 @@ def train(attn_implementation="flash_attention_2"):
 
 
 if __name__ == "__main__":
-    train(attn_implementation="flash_attention_2")
+    # flash_attn isn't installed in this env (torch 2.11/sm_120); sdpa covers
+    # non-flattened training. Flatten/packing paths still require flash-attn.
+    train(attn_implementation="sdpa")

@@ -1,0 +1,21 @@
+# --- Local artifacts not for GitHub ---
+
+# Model checkpoints (19 GB; re-download from HuggingFace instead)
+models/
+
+# Training data images — regenerable from AutoLOD dumps via debias/code/build_debias_dataset.py
+debias/images/
+
+# Trained LoRA adapter + checkpoints — publish to HuggingFace, not git
+debias/adapter/
+
+# Per-call eval/replay dumps (regenerable); keep only summary*.json
+debias/results/**/cmp_*.txt
+debias/results/**/fwd_*.txt
+
+# Finetune framework training outputs
+qwen-vl-finetune/output/
+
+# Python cache
+__pycache__/
+*.pyc

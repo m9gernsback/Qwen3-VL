@@ -1,0 +1,1022 @@
+[
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_52_vs_77_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_52_vs_77_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_52_vs_77_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part A is a large, broad diagonal sash spanning the back and shoulder, while Part B is a thin, small cord near the lower back.\", \"more_important\": \"A\", \"reason\": \"Part A's substantial size and prominent placement create a major break in the torso silhouette, making it far more defining to the character's overall shape than the minor, localized Part B.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_77_vs_52_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_77_vs_52_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_77_vs_52_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part B is a substantially larger, thicker, and more dramatically curved horn-like form, while Part A is a comparatively slender, ribbon-like strip.\", \"more_important\": \"B\", \"reason\": \"Part B's greater volume, length, and bold curvature contribute far more to the character's outer silhouette and hero read than the thin, flexible Part A.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_57_vs_6_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_57_vs_6_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_57_vs_6_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part B is a large, silhouette-dominating gauntlet or hand piece that extends far from the body, while part A is a small, compact twisted accessory tucked near the upper back.\", \"more_important\": \"B\", \"reason\": \"It occupies more screen space, projects further from the torso, and significantly alters the character's outer contour and hero read.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_6_vs_57_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_6_vs_57_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_6_vs_57_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part A is a large, spiky gauntlet that projects far from the arm, whereas Part B is a relatively compact collar ring that sits close to the torso.\", \"more_important\": \"A\", \"reason\": \"The gauntlet's substantial size and protruding spikes create major silhouette breaks and a strong hero read, while the collar remains tight to the body with minimal outline impact.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_56_vs_76_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_56_vs_76_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_56_vs_76_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part A is a prominent waist belt with a hanging strap that wraps around the torso, while Part B is a smaller lower-torso band largely obscured by the upper body armor.\", \"more_important\": \"A\", \"reason\": \"The belt creates a strong horizontal break at the waist— the character's visual center of mass — and its protruding tie adds asymmetric silhouette detail that is far more readable at a distance than the partially hidden lower band.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_76_vs_56_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_76_vs_56_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_76_vs_56_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part B is a waist sash with a prominent hanging tie, while Part A is a simpler, flatter waistband ring.\", \"more_important\": \"B\", \"reason\": \"The dangling tie and broader wrap of Part B break the silhouette more aggressively and provide stronger asymmetry and visual interest at the waist.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_84_vs_98_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_84_vs_98_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_84_vs_98_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part A is a large, flowing hair mesh that occupies significant volume around the head and back, while part B is a small, flat diamond-shaped shoulder ornament with minor protrusions.\", \"more_important\": \"A\", \"reason\": \"Hair fundamentally defines the character's silhouette and is highly visible from nearly every angle, whereas the shoulder gem is a tiny surface accent that has negligible impact on the overall shape or hero read.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_98_vs_84_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_98_vs_84_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_98_vs_84_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part A is a compact, rigid geometric plate while part B is a large, flowing hair piece that extends far from the head and body.\", \"more_important\": \"B\", \"reason\": \"Part B has significantly greater volume and extension beyond the body mass, strongly defining the character's outline and hero read from multiple angles, whereas part A is a smaller, less prominent armor detail.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_57_vs_5_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_57_vs_5_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_57_vs_5_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part A is a small, compact ring-like accessory while Part B is a massive arm piece with large flame-shaped extensions that protrude far from the body.\", \"more_important\": \"B\", \"reason\": \"Part B dramatically alters the character's outline with its large size and extreme protrusions, making it far more silhouette-defining than the minor ring-like Part A.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_5_vs_57_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_5_vs_57_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_5_vs_57_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part A is a massive, spiky arm-and-shoulder piece that juts far out from the body, while part B is a relatively small, tight collar-like ring around the neck.\", \"more_important\": \"A\", \"reason\": \"Part A dominates the character's outer contour with its large scale and extreme protrusion, whereas part B sits close to the torso and barely affects the overall outline.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_54_vs_96_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_54_vs_96_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_54_vs_96_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part A is a large, spiky shoulder pauldron while Part B is a relatively compact hand or forearm glove.\", \"more_important\": \"A\", \"reason\": \"The shoulder piece occupies a high, central silhouette position with substantial protruding volume that drastically broadens the character's profile, whereas the hand is a smaller extremity with far less influence on the overall body shape and hero read.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_96_vs_54_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_96_vs_54_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_96_vs_54_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part B is a large, spiky shoulder pauldron while part A is a smaller hand or forearm glove.\", \"more_important\": \"B\", \"reason\": \"The shoulder pauldron sits high on the torso, is significantly larger, and its dramatic spikes create a distinctive silhouette that reads clearly from a distance, whereas the hand is a minor extremity with limited impact on overall character shape.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_53_vs_98_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_53_vs_98_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_53_vs_98_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part A is a large, projecting shoulder pauldron that dramatically extends the body's outline, while Part B is a small, flat diamond-shaped ornament with minor spherical details.\", \"more_important\": \"A\", \"reason\": \"The shoulder pauldron is a primary silhouette driver that defines shoulder width and angular hero read, whereas the small back element is a minor detail that sits close to the body and does not meaningfully alter the overall shape.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_98_vs_53_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_98_vs_53_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_98_vs_53_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part B is a large, flowing hood and collar structure that wraps around the neck and extends well beyond the torso, while Part A is a small, rigid diamond-shaped plate with four spherical knobs.\", \"more_important\": \"B\", \"reason\": \"Part B dominates the upper-body silhouette with its size and distinctive drape, making it highly readable from a distance, whereas Part A is a compact decorative element that barely protrudes from the body.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_51_vs_62_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_51_vs_62_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_51_vs_62_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part A is a large upper-body vest with a hood that occupies the torso and shoulders, while Part B is a thin waist belt with far less volume and spatial presence.\", \"more_important\": \"A\", \"reason\": \"The vest fundamentally shapes the character's upper silhouette and hero read, whereas the belt is a minor peripheral accent.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_62_vs_51_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_62_vs_51_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_62_vs_51_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part A is a thin waist belt while part B is a large torso garment covering the upper body and shoulders.\", \"more_important\": \"B\", \"reason\": \"The torso garment dominates the upper-body silhouette and defines the character's core shape, while the belt is a minor waist accent with minimal silhouette contribution.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_67_vs_76_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_67_vs_76_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_67_vs_76_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part A is a bulky, spiky forearm armor piece that extends well beyond the body core, while part B is a waistband that sits tightly around the torso center.\", \"more_important\": \"A\", \"reason\": \"As a major limb element with protruding spikes, part A breaks the outer silhouette and defines the character's read from multiple angles far more than the comparatively minor waistband.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_76_vs_67_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_76_vs_67_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_76_vs_67_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part A is a waistband or lower hem band, while part B consists of large forearm and hand armor pieces with prominent protruding spikes.\", \"more_important\": \"B\", \"reason\": \"The arm armor occupies a larger volume, extends significantly from the body, and adds major spiky breaks to the silhouette, whereas the waistband is a small, tight-fitting ring that minimally affects the overall shape.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_6_vs_96_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_6_vs_96_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_6_vs_96_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part A is a massive, spiky gauntlet with extreme protrusions that extend far from the arm, while Part B is a much smaller, smoother hand glove that follows the hand's natural contour.\", \"more_important\": \"A\", \"reason\": \"Part A's larger volume and aggressive spikes create dominant silhouette breaks and strongly define the character's asymmetrical shape, giving it far greater hero read than the compact, conventional Part B.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_96_vs_6_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_96_vs_6_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_96_vs_6_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part A is a compact hand or glove, while Part B is a large, spiky shoulder armor piece that protrudes dramatically from the body.\", \"more_important\": \"B\", \"reason\": \"Part B's large, silhouette-defining spikes extend far from the torso and dominate the character's overall shape and hero read at a distance, whereas the hand piece is comparatively small and tucked in.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_52_vs_59_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_52_vs_59_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_52_vs_59_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part A is a long diagonal sash that spans the shoulder, back, and chest, while Part B is a comparatively narrow belt confined to the waist.\", \"more_important\": \"A\", \"reason\": \"Part A occupies a much larger area on the upper body, creating a strong asymmetrical silhouette break that is visible from all viewing angles, whereas Part B is a smaller waist element largely obscured by the torso and arms.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_59_vs_52_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_59_vs_52_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_59_vs_52_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part B is a large, flowing shoulder element that extends far from the body, while Part A is a compact waist sash that remains close to the torso.\", \"more_important\": \"B\", \"reason\": \"Part B's substantial size and dramatic protrusion create a distinctive, readable silhouette from multiple angles, whereas Part A is a small, body-hugging detail that barely affects the overall outer shape.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_51_vs_84_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_51_vs_84_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_51_vs_84_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part A is a large sleeveless vest that wraps the entire torso and shoulders, while Part B is a smaller neck or shoulder-mounted element with hanging strips.\", \"more_important\": \"A\", \"reason\": \"The vest constitutes the primary mass of the upper body, dominating the core silhouette and establishing the character's overall bulk and posture, whereas Part B is a secondary attachment that adds detail rather than defining the foundational shape.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_84_vs_51_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_84_vs_51_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_84_vs_51_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part B is a large, shoulder-spanning cloak with a hood opening that dominates the upper body silhouette, while Part A is a narrower, more secondary flowing element.\", \"more_important\": \"B\", \"reason\": \"The cloak covers significantly more surface area, defines the shoulder line and back profile from all angles, and contributes more to the character's overall shape and silhouette read.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_67_vs_96_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_67_vs_96_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_67_vs_96_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part A is a long, spiky forearm armor that covers most of the lower arm, while Part B is a much smaller hand piece at the wrist.\", \"more_important\": \"A\", \"reason\": \"The forearm armor is significantly larger, occupies more screen space, and its protruding spikes create stronger silhouette breaks that define the character's readable shape.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_96_vs_67_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_96_vs_67_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_96_vs_67_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part A is a small terminal piece at the wrist/hand, while Part B is a much larger forearm bracer that runs along most of the arm and includes protruding spikes.\", \"more_important\": \"B\", \"reason\": \"Part B dominates the arm's length and volume, contributing significantly more mass and silhouette definition than the compact hand piece.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_51_vs_65_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_51_vs_65_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_51_vs_65_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part A is a large upper-body vest/chest piece with broad surfaces and a neck opening, while Part B is a comparatively small, narrow belt strap confined to the waist.\", \"more_important\": \"A\", \"reason\": \"Part A dominates the torso silhouette and defines the character's core shape and proportions, whereas Part B is a minor accessory with minimal impact on the overall outline.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_65_vs_51_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_65_vs_51_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_65_vs_51_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part A is a small waist strap while Part B is a large torso-covering tunic that dominates the upper body and back.\", \"more_important\": \"B\", \"reason\": \"Part B defines the character's core silhouette across multiple viewing angles due to its size and central placement, whereas Part A is a minor accessory with minimal visual impact.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_61_vs_65_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_61_vs_65_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_61_vs_65_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part A is a thick, curved horn protruding from the upper torso, while Part B is a long, relatively flat strap resting at the waist.\", \"more_important\": \"A\", \"reason\": \"A protruding horn creates a strong silhouette extreme on the upper body that catches the eye from distance, whereas a waist-conforming strap adds far less to the outer shape and hero read.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_65_vs_61_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_65_vs_61_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_65_vs_61_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part A is a flat, body-conforming waist strap while Part B is a large, protruding horn-like spike.\", \"more_important\": \"B\", \"reason\": \"Part B breaks the character's outer outline and creates a distinctive silhouette read from multiple angles, whereas Part A lies flat against the body and does not significantly alter the overall shape.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_52_vs_57_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_52_vs_57_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_52_vs_57_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part A is a long, flowing sash that cuts diagonally across the torso, while part B is a compact, torus-like ring that sits close to the neck or waist.\", \"more_important\": \"A\", \"reason\": \"The sash is far larger and creates a strong diagonal break in the silhouette that is visible from multiple angles, whereas the ring is a smaller, more contained form that does not significantly extend or define the overall shape.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_57_vs_52_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_57_vs_52_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_57_vs_52_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part A is a compact, twisted torus-shaped collar or neck ring, while part B is a long, broad sash that drapes diagonally across the torso from shoulder to waist.\", \"more_important\": \"B\", \"reason\": \"The sash is substantially larger, creates a strong diagonal break across the torso silhouette, and is visible from multiple angles, making it far more prominent than the localized neck piece.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_54_vs_84_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_54_vs_84_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_54_vs_84_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part A is a large, spiky shoulder pauldron that protrudes aggressively from the torso, while part B is a smaller, more contained element near the neck or chest with far less overall mass.\", \"more_important\": \"A\", \"reason\": \"The shoulder piece adds extreme volume and sharp silhouette-breaking spikes that heavily define the character's outline, making it the dominant hero-read element compared to the much less prominent part B.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_84_vs_54_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_84_vs_54_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_84_vs_54_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part B is a massive, spiky shoulder pauldron that protrudes dramatically from the torso, while Part A is a narrower, rear-facing element (hair or cloth) with far less volume and reach.\", \"more_important\": \"B\", \"reason\": \"The shoulder piece is significantly larger, extends farther from the body, and its sharp spikes and broad fan shape create a distinctive, high-contrast silhouette that reads instantly from multiple angles, whereas Part A is comparatively contained and secondary in overall mass.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_103_vs_6_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_103_vs_6_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_103_vs_6_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part B is a large, complex wing-like structure that extends far from the body, while part A is a small, flat diamond-shaped plate with spherical bumps.\", \"more_important\": \"B\", \"reason\": \"Part B's substantial size and protrusion heavily define the character's outer silhouette and hero read, whereas part A is a minor decorative detail with negligible impact on the overall shape.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_6_vs_103_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_6_vs_103_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_6_vs_103_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part A is a massive, spiked arm gauntlet that projects far from the body and heavily dictates the character's outline, while Part B is a small, flat, diamond-shaped torso ornament with minimal protrusion.\", \"more_important\": \"A\", \"reason\": \"Large, protruding limb armor fundamentally defines the silhouette and hero read, whereas the small chest gem is a secondary surface detail with negligible impact on overall shape.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_5_vs_70_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_5_vs_70_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_5_vs_70_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part A is a large, spiky arm armor that dramatically extends the character's silhouette, whereas Part B is a small, thin decorative flourish located near the shoulder.\", \"more_important\": \"A\", \"reason\": \"Its substantial size, prominent placement on the limb, and significant protrusion from the body make it far more defining for the overall silhouette and hero read than the minor decorative element of Part B.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_70_vs_5_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_70_vs_5_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_70_vs_5_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part A consists of small, thin decorative flourishes while Part B is made up of large, dramatically protruding arm structures.\", \"more_important\": \"B\", \"reason\": \"Part B's substantial size and extreme extension from the body heavily define the character's silhouette and hero read, overshadowing the minor visual contribution of Part A.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_63_vs_76_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_63_vs_76_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_63_vs_76_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part A is a broad waist belt with two long, pointed front flaps, whereas Part B is a much simpler, narrower band that sits lower as an under-layer.\", \"more_important\": \"A\", \"reason\": \"Part A occupies more screen space, sits at the waist silhouette breakpoint, and its protruding flaps strongly break up the torso outline, giving the character a far more distinctive and readable shape than the minimal Part B.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_76_vs_63_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_76_vs_63_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_76_vs_63_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part A is a small red-orange waistband or hem visible mainly from the back and side, while Part B is a broad cyan belt that encircles the waist and is clearly seen from every angle.\", \"more_important\": \"B\", \"reason\": \"The cyan belt sits at the narrow waist, creating a strong horizontal break in the torso silhouette that is visible from all viewpoints and helps define the character's proportions, whereas the red-orange band is smaller and mostly hidden from the front.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_3_vs_52_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_3_vs_52_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_3_vs_52_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part B is composed of large, broad, curved volumes whereas part A is made of thin, narrow, wavy blades.\", \"more_important\": \"B\", \"reason\": \"Part B's substantially larger size and prominent curves define the character's outer silhouette and are readable from much greater distances than part A's slender forms.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_52_vs_3_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_52_vs_3_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_52_vs_3_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part A is a broad, diagonal sash that spans much of the torso, whereas Part B consists of very thin, wispy tendrils.\", \"more_important\": \"A\", \"reason\": \"Part A's large size and prominent diagonal placement create a major breakup in the torso silhouette that is easily readable from all angles, while Part B is too small and thin to significantly impact the overall shape or hero read.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_63_vs_6_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_63_vs_6_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_63_vs_6_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part A is a compact waist belt while Part B is a large, spiked gauntlet piece that projects far from the arm.\", \"more_important\": \"B\", \"reason\": \"Part B's large protruding spikes and fins create dramatic silhouette extension and strong hero read, whereas Part A is a small, body-hugging waistband with minimal silhouette impact.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_6_vs_63_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_6_vs_63_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_6_vs_63_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part A is a massive, spiky gauntlet that juts far from the arm, while Part B is a comparatively slim waist belt that hugs the torso.\", \"more_important\": \"A\", \"reason\": \"The gauntlet's exaggerated size, extreme protrusion, and aggressive spikes add substantial mass and a highly distinctive silhouette, making it a primary hero-read element, whereas the belt is a secondary waist detail.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_54_vs_55_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_54_vs_55_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_54_vs_55_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part A is a large, spiky shoulder pauldron that projects far from the body, while Part B is a smaller, simpler cylindrical band that sits close to the form.\", \"more_important\": \"A\", \"reason\": \"The shoulder armor's substantial size and prominent horn dramatically break the silhouette and define the character's outline from all viewing angles.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_55_vs_54_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_55_vs_54_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_55_vs_54_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part B is a massive, spiky shoulder plate that projects outward from the torso, whereas Part A is a slim cylindrical armband that wraps tightly around the upper arm.\", \"more_important\": \"B\", \"reason\": \"The shoulder piece dominates the upper-body silhouette, creating a distinctive pointed profile visible from every angle, while the armband is a minor detail that does not significantly alter the character's overall shape.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_3_vs_58_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_3_vs_58_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_3_vs_58_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part A is composed of thin, spiky tendrils while Part B is a broad, thick, and highly curved form that occupies far more volume and extends well beyond the body.\", \"more_important\": \"B\", \"reason\": \"Part B's substantial mass and large, flowing curvature dominate the character's outline, making it a primary silhouette driver compared to the slender, minor extensions of Part A.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_58_vs_3_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_58_vs_3_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_58_vs_3_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part A is a broad, curved waist sash with substantial volume, while Part B consists of thin, blade-like collar tendrils.\", \"more_important\": \"A\", \"reason\": \"The waist sash occupies significantly more screen space and defines the character's midsection silhouette, whereas the neck tendrils are too thin to contribute comparable hero readability.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_51_vs_67_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_51_vs_67_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_51_vs_67_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part A comprises the character's entire upper torso and back panel, making it a large central mass, while Part B is a comparatively smaller forearm bracer.\", \"more_important\": \"A\", \"reason\": \"The torso piece dominates the core body silhouette, occupying significantly more screen space and defining the character's overall shape far more than the limb accessory.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_67_vs_51_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_67_vs_51_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_67_vs_51_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part B is a large torso garment with a neck hole that covers the upper body and shoulders, while Part A is a comparatively narrow forearm gauntlet.\", \"more_important\": \"B\", \"reason\": \"Part B defines the character's core mass, shoulder line, and central proportions, making it the dominant silhouette element, whereas Part A is a smaller distal appendage.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_84_vs_97_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_84_vs_97_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_84_vs_97_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part A is a large, head-adjacent volume resembling hair or a hood, whereas Part B is a small distal hand mesh.\", \"more_important\": \"A\", \"reason\": \"Elements near the head dominate a character's silhouette and hero read at all distances, while hands are minor extremities that do not define overall shape.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_97_vs_84_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_97_vs_84_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_97_vs_84_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part B is a large, flowing collar or scarf that wraps around the neck and shoulders with dramatic protruding tails, whereas Part A is a compact hand or gauntlet piece at the wrist.\", \"more_important\": \"B\", \"reason\": \"The collar piece occupies a high, central silhouette position with broad, outward-extending shapes that heavily define the character's upper-body outline and hero read, while the hand is comparatively small and peripheral.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_61_vs_6_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_61_vs_6_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_61_vs_6_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part A is a small, simple curved tusk or horn, while Part B is a substantially larger, broader, and more structurally complex piece that protrudes significantly from the body.\", \"more_important\": \"B\", \"reason\": \"Part B's greater size and prominent extension define the character's outer silhouette and hero read far more than the small, localized Part A.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_6_vs_61_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_6_vs_61_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_6_vs_61_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part A is a large, spiky, and irregularly protruding armor piece, whereas Part B is a smaller, smooth, curved horn.\", \"more_important\": \"A\", \"reason\": \"Part A has a substantially larger and more complex outline with multiple sharp extensions that break up and define the character's silhouette far more than Part B's compact, simple curved shape.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_56_vs_5_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_56_vs_5_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_56_vs_5_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part B is a massive, spiky shoulder piece that protrudes dramatically from the torso, whereas Part A is a slim belt that sits tightly around the waist.\", \"more_important\": \"B\", \"reason\": \"Its large, asymmetric volume and extreme protrusion heavily define the character's upper silhouette and hero read from virtually every angle, while the belt has minimal impact on the overall outer shape.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_5_vs_56_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_5_vs_56_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_5_vs_56_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part A is a large, spiky arm and shoulder armor that projects far from the body, while Part B is a slim waist sash that closely follows the torso contour.\", \"more_important\": \"A\", \"reason\": \"The elaborate arm armor's protruding spikes and volume dramatically define the character's outer silhouette and hero read, while the belt remains close to the body with minimal silhouette impact.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_54_vs_76_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_54_vs_76_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_54_vs_76_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part A is a large, spiked shoulder pauldron that projects far from the body, while Part B is a narrow, close-fitting waistband or collar that follows the body's contour.\", \"more_important\": \"A\", \"reason\": \"The shoulder pauldron creates major silhouette-defining volume and distinctive spikes at a highly visible focal point, whereas the waistband is a minor contour element that does not significantly alter the character's overall shape or hero read.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_76_vs_54_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_76_vs_54_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_76_vs_54_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part A is a compact waist belt while Part B is a large, protruding shoulder pauldron that dominates the upper silhouette.\", \"more_important\": \"B\", \"reason\": \"The shoulder piece is significantly larger and extends far from the body, creating a distinctive asymmetrical silhouette that is highly readable, whereas the belt is a small, form-fitting band with minimal silhouette impact.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_51_vs_74_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_51_vs_74_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_51_vs_74_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part A is a large upper-body garment with a neck opening that drapes over the shoulders and torso, while Part B is a small, isolated curved accent piece.\", \"more_important\": \"A\", \"reason\": \"Part A occupies significantly more volume, sits centrally on the upper body, and dictates the character's shoulder and back silhouette, whereas Part B is a minor peripheral detail that does not define the core shape.\"}"
+   }
+  ]
+ },
+ {
+  "image": [
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_74_vs_51_img0.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_74_vs_51_img1.png",
+   "/mnt/e/GitHub/Qwen3-VL/debias/images/cmp_74_vs_51_img2.png"
+  ],
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\n<image>\n<image>\nYou are a 3D asset analyst helping a game LOD (level-of-detail) pipeline.\nYou are comparing TWO connected parts (A and B) of the same game character mesh.\nThe FIRST image shows the whole character with part A tinted BRIGHT RED-ORANGE and part B tinted BRIGHT CYAN, so you can see where each sits on the body.\nThe SECOND image is part A alone from several angles (tiled grid).\nThe THIRD image is part B alone from several angles (tiled grid).\n\nQuestion: which part is MORE visually important to the character's overall silhouette / hero read? Consider size, prominence, and how much it defines the character's shape — not surface detail. Answer 'A' or 'B'.\n\nReply with STRICT JSON ONLY — no prose, no markdown fences. Exactly these keys:\n{\"observe\": \"<one sentence comparing the two parts>\", \"more_important\": \"A|B\", \"reason\": \"<short justification>\"}"
+   },
+   {
+    "from": "gpt",
+    "value": "{\"observe\": \"Part B is a large hooded cloth piece that drapes across the character’s back and shoulders, while part A is a small, isolated horn-like protrusion.\", \"more_important\": \"B\", \"reason\": \"The hood/capelet has far greater size and silhouette coverage, defining the character’s upper-body profile and hero read much more than the minor horn detail.\"}"
+   }
+  ]
+ }
+]

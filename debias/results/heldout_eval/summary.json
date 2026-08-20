@@ -1,0 +1,26 @@
+{
+ "Qwen/Qwen3-VL-4B-Instruct": {
+  "pairs": 30,
+  "consistency": 13.333333333333334,
+  "kimi_agree": 100.0,
+  "slot_a": 93.33333333333333
+ },
+ "d18": {
+  "pairs": 30,
+  "consistency": 46.666666666666664,
+  "kimi_agree": 100.0,
+  "slot_a": 76.66666666666667
+ },
+ "d36": {
+  "pairs": 30,
+  "consistency": 46.666666666666664,
+  "kimi_agree": 100.0,
+  "slot_a": 76.66666666666667
+ },
+ "d54": {
+  "pairs": 30,
+  "consistency": 46.666666666666664,
+  "kimi_agree": 100.0,
+  "slot_a": 76.66666666666667
+ }
+}

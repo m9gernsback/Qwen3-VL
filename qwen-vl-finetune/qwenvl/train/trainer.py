@@ -1,8 +1,18 @@
-from typing import Dict, List, Optional, Sequence, Tuple, Callable
+from typing import Dict, List, Optional, Sequence, Tuple, Callable, TypedDict
 
 import torch
-from flash_attn.flash_attn_interface import flash_attn_varlen_func
-from transformers.modeling_flash_attention_utils import FlashAttentionKwargs
+
+try:
+    # Only needed when --data_flatten/--data_packing swap in the flash-attn
+    # varlen path (replace_qwen2_vl_attention_class). Plain SFT/LoRA never
+    # calls it, so tolerate flash_attn being absent.
+    from flash_attn.flash_attn_interface import flash_attn_varlen_func
+    from transformers.modeling_flash_attention_utils import FlashAttentionKwargs
+except ImportError:  # pragma: no cover
+    flash_attn_varlen_func = None
+
+    class FlashAttentionKwargs(TypedDict, total=False):
+        pass
 from transformers import Trainer
 from transformers.cache_utils import Cache
 from transformers.utils.deprecation import deprecate_kwarg

@@ -26,12 +26,20 @@ VIDEOCHATGPT = {
     "data_path": "PATH_TO_VIDEOCHATGPT_DATA",
 }
 
+# Order-balanced pairwise mesh-part comparison dataset, distilled from Kimi
+# teacher verdicts (AutoLOD dumps). Absolute image paths inside the annotation.
+DEBIAS_CMP = {
+    "annotation_path": "/mnt/e/GitHub/Qwen3-VL/debias/data/train.json",
+    "data_path": "",
+}
+
 data_dict = {
     "cambrian_737k": CAMBRIAN_737K,
     "cambrian_737k_pack": CAMBRIAN_737K_PACK,
     "mp_doc": MP_DOC,
     "clevr_mc": CLEVR_MC,
     "videochatgpt": VIDEOCHATGPT,
+    "debias_cmp": DEBIAS_CMP,
 }
 
 
