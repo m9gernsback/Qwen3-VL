@@ -56,6 +56,37 @@ logit("first part wins") = position_prior + visual_evidence
 evidence term grows enough to beat the prior. Treat in-context A/B verdicts from ~4B-class VLMs
 as unreliable for this task.
 
+### 2026-08-19 update — Qwen3-VL-8B-Instruct-FP8 does NOT fix it (replay experiment)
+
+Replayed the exact dumped payloads (images + `_COMPARE_PROMPT`, temp 0, same OpenAI request
+format) against the 8B FP8 server (`/mnt/c/tmp/replay_swap_test.py`, results in
+`/mnt/c/tmp/vlm_swap_replay_8b/`):
+
+| Model | Payloads | Swap-consistency | Slot-A win rate |
+|---|---|---|---|
+| Qwen3-VL-4B (bf16) | `vlm_dump_cmp` (171 calls, single dir) | n/a | 55.0% (≈ chance — verdict decoupled from content) |
+| **Qwen3-VL-8B-FP8** | same 4B payloads | n/a | **93.6%** |
+| **Qwen3-VL-8B-FP8** | `vlm_dump_kimi_cloth_cmp` (186 pairs, both dirs) | **14.0%** | 93.0% |
+| Kimi (K2.5-class) | same cloth pairs | **91.9%** | 52.6% |
+
+Three takeaways:
+1. **8B is *worse* than 4B on this task, not better** — on identical inputs its primacy bias is
+   near-absolute (93% first-slot), where the 4B was ~random. "Bigger model" is not the variable
+   that matters; Kimi's swap-consistency comes from training, not scale. The earlier "resolved by
+   a stronger model" note means *Kimi specifically*, not any larger checkpoint.
+2. **The bias infects perception, not just the verdict**: in both directions of a pair the 8B
+   describes *slot A* as "the main torso/central structure" — the `observe` field flips with
+   position. It's not "right description, wrong verdict"; the description is slot-anchored.
+3. **When the 8B IS swap-consistent, it's right**: 96.2% agreement with Kimi on the 26 consistent
+   pairs. The evidence term exists but loses to the prior 86% of the time.
+4. Practical consequence for the addon: with the 8B backend, `rank_swap_check` would flag ~86%
+   of pairs as disagreements and fall back to face-count — VLM ranking is effectively disabled.
+   Keep Kimi (or another swap-consistent model) as the ranking backend.
+
+Caveat: FP8-vs-bf16 confound not isolated (8B bf16 doesn't fit on 16 GB). But a uniform
+precision drop shouldn't selectively amplify a *position* prior — more likely this is the 8B
+Instruct checkpoint's inherent behavior on A/B judgment prompts.
+
 ---
 
 ## 4. Mitigations, ranked (when stuck with a small model)
