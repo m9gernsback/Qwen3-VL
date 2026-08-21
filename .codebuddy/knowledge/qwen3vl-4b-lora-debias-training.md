@@ -3,7 +3,8 @@
 End-to-end recipe for distilling Kimi's swap-consistent mesh-part comparison verdicts into
 `Qwen3-VL-4B-Instruct` via LoRA SFT, on a single RTX 5080 (16 GB, WSL2, conda env `Qwen3VL`).
 Executed 2026-08-20; result: held-out swap-consistency 13.3% → 46.7%. Background and bias
-mechanism: `qwen3vl-4b-position-bias.md`. All artifacts live under
+mechanism: `qwen3vl-4b-position-bias.md`. LoRA internals (parameterization, masked loss,
+init/update math, VRAM accounting): `qwen3vl-4b-lora-mechanics.md`. All artifacts live under
 `/mnt/e/GitHub/Qwen3-VL/debias/` (code, data, images, results, adapter).
 
 ---

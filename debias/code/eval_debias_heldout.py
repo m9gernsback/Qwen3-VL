@@ -60,8 +60,11 @@ def main():
     pairs = [tuple(p[0]) for p in json.load(open("/mnt/e/GitHub/Qwen3-VL/debias/data/heldout_pairs.json"))]
     kimi_w = kimi_winners()
     print("held-out pairs: %d" % len(pairs))
+    summary_path = os.path.join(OUT, "summary.json")
     summary = {}
-    for model in MODELS:
+    if os.path.exists(summary_path):
+        summary = json.load(open(summary_path))
+    for model in (sys.argv[1:] or MODELS):
         t0 = time.time()
         try:
             s = run_model(model, pairs, kimi_w)
@@ -73,7 +76,6 @@ def main():
             model, s["consistency"], s["slot_a"], s["kimi_agree"], (time.time() - t0) / 60))
     with open(os.path.join(OUT, "summary.json"), "w") as fh:
         json.dump(summary, fh, indent=1)
-
 
 if __name__ == "__main__":
     main()

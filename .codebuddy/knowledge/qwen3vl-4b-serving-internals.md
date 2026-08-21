@@ -199,3 +199,57 @@ num_gpu_blocks ≈ (0.90×16GB − weights 8.3GB − overhead) / 2.25 MiB
   scheduler **queues** new ones; can **preempt** (free blocks, recompute later) instead of OOM.
 - `--max-model-len 8192` caps ONE request's logical length; the **block pool** caps the AGGREGATE —
   independent knobs. Per-message `max_pixels` (image token cost) + concurrency both feed pool usage.
+
+---
+
+## 6. LoRA adapters in this stack (debias run: what/where/how big)
+
+Findings from the position-bias LoRA run (see `qwen3vl-4b-position-bias.md`); verified against the
+saved adapter `/mnt/e/GitHub/Qwen3-VL/debias/adapter/adapter_model.safetensors`.
+
+### Config (`qwen-vl-finetune/qwenvl/train/train_qwen.py:170-177`)
+```python
+LoraConfig(r=32, lora_alpha=64, lora_dropout=0.05,
+           target_modules=["q_proj", "k_proj", "v_proj", "o_proj"],
+           bias="none", task_type=CAUSAL_LM)
+# before this: for p in model.parameters(): p.requires_grad = False  (base fully frozen)
+```
+
+### Where it lands — LLM only, and WHY the ViT is skipped
+`target_modules` is a **name-substring match over the whole model**, so it could in principle hit
+`model.visual` too. It doesn't: Qwen3-VL's vision attention uses a **fused `qkv` projection**
+(no module literally named `q_proj`/`k_proj`/... in the ViT), so nothing there matches. Consequence:
+- Adapters on **all 36 LLM decoder layers × 4 attention projections = 144 modules × 2 matrices
+  (A,B) = 288 tensors** in the safetensors file.
+- Embeddings, `lm_head`, merger, ViT: untouched/frozen.
+- This is also why the position-bias doc lists "wider LoRA targets (gate/up, merger)" as a next
+  lever — those would be NEW parameter groups, not an enlargement of the existing ones.
+
+### Parameter accounting (all numbers read from the adapter file)
+Per targeted Linear `W[out,in]`: adapter adds `A[r,in]` + `B[out,r]`, r=32.
+```
+q_proj W[4096,2560]:  32·2560 + 4096·32 = 212,992
+k_proj W[1024,2560]:  32·2560 + 1024·32 = 114,688   (GQA: only 8 KV heads)
+v_proj W[1024,2560]:                       114,688
+o_proj W[2560,4096]:  32·4096 + 2560·32 = 212,992
+per layer:                                   655,360
+× 36 layers:                              23,592,960  ≈ 23.6M ≈ 0.6% of the 4B base
+```
+BF16 on disk ≈ **47 MB per adapter** — negligible next to the 8.3 GB base weights in the 16 GB
+budget; several adapters coexist comfortably.
+
+### Effective update & hot scaling
+Runtime weight: `W' = W + (α/r)·B·A` with `α/r = 64/32 = 2` — aggressive for r=32, consistent
+with one epoch already moving swap-consistency 13%→47% (see position-bias doc).
+
+### Serving interaction (ties back to §2 fusion)
+- Adapter tensor names reference the **disk layout** (`...self_attn.q_proj.lora_A.weight`, ...),
+  but at serve time vLLM has already **fused** q/k/v into one `qkv_proj [6144,2560]` buffer
+  (§2). The same name-remap machinery handles LoRA: each `q/k/v` adapter is applied to its
+  slice of the fused buffer (q rows 0-4096, k 4096-5120, v 5120-6144); `o_proj` passes through
+  unfused, exactly as for base weights.
+- **KV cache unchanged**: LoRA modifies the weights that PRODUCE K,V, not their shape —
+  still 144 KiB/token, same block math as §4-5.
+- vLLM serve flags: `--enable-lora --max-lora-rank 32` (**default rank cap is 16** — a rank-32
+  adapter fails to load without it) `--lora-modules name=path`; base + all epoch checkpoints
+  servable simultaneously as named adapters on one engine.

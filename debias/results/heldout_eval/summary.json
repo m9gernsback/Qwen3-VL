@@ -22,5 +22,29 @@
   "consistency": 46.666666666666664,
   "kimi_agree": 100.0,
   "slot_a": 76.66666666666667
+ },
+ "d18-merged": {
+  "pairs": 30,
+  "consistency": 46.666666666666664,
+  "kimi_agree": 100.0,
+  "slot_a": 76.66666666666667
+ },
+ "dpo": {
+  "pairs": 30,
+  "consistency": 53.333333333333336,
+  "kimi_agree": 100.0,
+  "slot_a": 73.33333333333333
+ },
+ "e21": {
+  "pairs": 30,
+  "consistency": 50.0,
+  "kimi_agree": 100.0,
+  "slot_a": 75.0
+ },
+ "e22": {
+  "pairs": 30,
+  "consistency": 53.333333333333336,
+  "kimi_agree": 93.75,
+  "slot_a": 73.33333333333333
  }
 }

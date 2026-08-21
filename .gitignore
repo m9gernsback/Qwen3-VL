@@ -8,6 +8,8 @@ debias/images/
 
 # Trained LoRA adapter + checkpoints — publish to HuggingFace, not git
 debias/adapter/
+debias/adapter_dpo/
+debias/adapter_dpo_e2/
 
 # Per-call eval/replay dumps (regenerable); keep only summary*.json
 debias/results/**/cmp_*.txt

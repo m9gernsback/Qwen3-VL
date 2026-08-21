@@ -5,7 +5,8 @@ sub-parts of a whole 3D mesh is more important, by feeding multi-view renders to
 asking for an A/B verdict. Symptom observed on `Qwen3-VL-4B-Instruct` (local vLLM offline setup,
 conda env `Qwen3VL`); generalizes to small-VLM comparison/judgment prompts. Companion to the
 serving/weights notes in this directory. The full LoRA debiasing runbook (dataset build →
-training → serving → eval) is in `qwen3vl-4b-lora-debias-training.md`.
+training → serving → eval) is in `qwen3vl-4b-lora-debias-training.md`; the RL follow-up plan
+(consistency-reward GRPO/DPO, unlabeled pairs) is in `qwen3vl-4b-rl-debias.md`.
 
 ---
 
