@@ -3,8 +3,10 @@
 Design for reinforcement-learning debiasing of the mesh part-importance comparator, as the
 follow-up to LoRA SFT distillation (which plateaued: held-out swap-consistency 13.3% → 46.7%,
 converged at epoch 1, bottleneck = data). Background/mechanism: `qwen3vl-4b-position-bias.md`;
-SFT recipe + artifacts: `qwen3vl-4b-lora-debias-training.md`. Not yet executed — this is the
-plan agreed 2026-08-20.
+SFT recipe + artifacts: `qwen3vl-4b-lora-debias-training.md`. Plan agreed 2026-08-20;
+DPO precursor executed 2026-08-21 (§3a). Updated same day with the **token-prior finding**
+(color channel falsified — the bias is a prior on the "A" answer token): see §1a, which
+reframes §3a's interpretation and inserts prompt-format probes into the execution order (§6).
 
 ---
 
@@ -25,6 +27,37 @@ are the input.
 
 The degenerate shortcut is already blocked: a model that always answers "A" names a
 *different physical part* under swap → consistency 0. Always-A scores zero on this reward.
+
+## 1a. 2026-08-21 — what RL is actually fighting: the "A"-TOKEN prior
+
+Channel localization (AutoLOD randomized-color test; full numbers in
+`qwen3vl-4b-position-bias.md` §3, 2026-08-21 note): with the slot→color mapping randomized
+per pair, warm-color win rate is 52.0% ≈ chance while slot-A win stays 88.3%; 199/199
+inconsistent pairs pick their own slot A; 5/542 replies mention a color word. **The prior
+sits on the "A" ANSWER TOKEN (text/decoder channel) — the 4B effectively does not read the
+highlight colors.** Implications for this plan:
+
+1. **Good news for GRPO**: the consistency reward penalizes exactly the degenerate policy
+   (always-A → 0), and the within-pair advantage (order A-first vs B-first of the SAME pair)
+   is precisely the contrast that isolates the prior term. RL optimizes the token logits
+   where the prior lives — the channel SFT could barely reach (SFT mostly improved
+   observe/reason TEXT; the verdict token barely moved cross-character: 23.1% consistency /
+   88.1% slot-A on a fresh character dump vs 46.7% same-character).
+2. **Reinterprets the DPO plateau** (§3a): not (only) capacity — the letter verdict gives
+   the prior a direct one-token handle, and every gradient must fight through
+   `logit("A") − logit("B")`. DPO's margin does subtract the prior, but 282 fixed pairs
+   saturate before the subtraction completes. Contrast this with the earlier
+   "representation/capacity bottleneck" reading (§3a) — the two are not mutually exclusive.
+3. **Prompt-format levers are nearly free (prompt-only, no training) and change the channel
+   the prior acts on** — probe them BEFORE GRPO and pick the GRPO payload accordingly:
+   - **Answer-by-color**: `"more_important": "the red-orange one"`, parsed back to slot via
+     the addon's de-slotted mapping (`_draw_compare_colors`). The verdict token starts
+     UNBIASED (52% measured) → RL would only need to strengthen evidence, no prior to
+     subtract.
+   - **Neutral random labels** (Part KITE / Part MOSS, re-rolled per call): removes the
+     pretrained letter prior outright; no fixed token can accumulate a consistent-win
+     gradient because label↔slot assignment changes every call (always-KITE still scores 0
+     on consistency).
 
 ## 2. Reward design (the crux)
 
@@ -107,7 +140,10 @@ consistency ↑ + Kimi-agree ↓ = margin won in the wrong direction → inspect
 
 Outcome interpretation: DPO moves the bias → build the GRPO pipeline (§2–3); DPO plateaus at
 46.7% → bottleneck is representation/capacity, not the optimizer → wider LoRA targets
-(gate/up_proj, merger) before RL.
+(gate/up_proj, merger) before RL. (2026-08-21 amendment: the plateau occurred — and the
+token-prior finding offers a second reading: the letter-verdict format gives the prior a
+one-token handle that 282 fixed pairs can't subtract away. Before wider LoRA targets, run
+the cheap prompt-format probes in §6 step 2 — they cost no training.)
 
 **Run outcome (2026-08-21).** Dataset: 282 pairs, 138 rejected from base-4B's own wrong
 replies / 144 flip-synthesized — the ~50/50 split IS the bias signature (93% slot-A base
@@ -147,9 +183,24 @@ for any future DPO here.
 2. **Format drift** under RL — mitigated by `r_format` and the KL anchor.
 3. **Consistency on easy pairs only** — if mined pairs are mostly obvious, nothing is learned
    on hard ones; stratify pair difficulty (e.g. by face-count ratio) when mining new pairs.
+4. **Format-locked debiasing / prior re-expression** (new, 2026-08-21) — a policy debiased on
+   the letter-verdict payload may only be debiased FOR that payload and re-express the prior
+   when the answer format changes. Eval every checkpoint under all three formats (letter,
+   answer-by-color, neutral-label), not just the training format.
+5. **New token prior under fixed neutral labels** — if neutral labels are NOT re-rolled per
+   call (e.g. KITE permanently = slot A), RL can simply grow a fresh prior on the new token.
+   Labels must be randomized per call so no token correlates with winning.
 
 ## 6. Execution order
 
-1. DPO on the existing 282 preference pairs (cheap signal; §3a — scripts ready).
-2. GRPO with consistency reward on unlabeled pairs + teacher anchor (the real scaling lever).
-3. Only if both plateau: wider LoRA targets (gate/up_proj, merger), as with SFT.
+1. ~~DPO on the existing 282 preference pairs~~ — DONE 2026-08-21, saturated at ~53% (§3a).
+2. **Prompt-format probes (eval-only, ~free; NEW 2026-08-21)** — run base / d18 / dpo
+   checkpoints on the held-out 30 pairs + a fresh-character set under three payloads:
+   (a) letter verdict (current), (b) answer-by-color, (c) neutral random labels. Measure
+   swap-consistency + slot-A + Kimi-agree per format. Pick the format with the weakest
+   prior as the GRPO payload — if (b) or (c) already lifts consistency substantially, GRPO
+   starts from a much better prior landscape at zero training cost.
+3. GRPO with consistency reward on unlabeled pairs + teacher anchor (the real scaling lever)
+   — on the payload chosen in step 2; mine pairs from MANY characters (attacks the
+   cross-character generalization gap, §1a.1).
+4. Only if GRPO plateaus: wider LoRA targets (gate/up_proj, merger), as with SFT.

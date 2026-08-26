@@ -24,7 +24,7 @@ Two cheap controls that separate the failure modes:
 
 | Test | Procedure | Interpretation |
 |---|---|---|
-| **Swap test** | Swap presentation order (image order AND mention order), rerun | Verdict follows *position* → **order bias (primacy)**. Verdict sticks to the *label* ("A") regardless of order → **label prior**; model isn't using visual input at all |
+| **Swap test** | Swap presentation order (image order AND mention order), rerun | Verdict follows *position* → **order bias (primacy)**. Verdict sticks to the *label* ("A") regardless of order → **label prior**; model isn't using visual input at all. CAVEAT: with a FIXED color assignment (A always red-orange), position/letter/color swap together and the test only identifies the **slot-A bundle** — resolved 2026-08-21 (§3): randomized colors falsified the color channel; the bias is the **"A"-token prior** |
 | **Identical-part control** | Feed the same part as both options | Still confidently picks one → answer is decoupled from visual evidence |
 | Grounding probe | Ask "what color/shape is part A?" | Wrong → the parts aren't visually marked well enough (fix rendering before debugging bias) |
 
@@ -41,6 +41,10 @@ and its logit decomposes roughly as:
 ```
 logit("first part wins") = position_prior + visual_evidence
 ```
+
+2026-08-21 refinement: the dominant term is more precisely a prior on the **answer TOKEN "A"
+itself** (text/decoder channel), not on visual salience — the 4B effectively does not read the
+highlight colors at all. See the color-falsification note below.
 
 - **Position prior is strong**: SFT/RLHF comparison data is not order-balanced — first-mentioned
   options are disproportionately often correct/preferred, and RLHF reward models carry the same
@@ -124,9 +128,65 @@ Takeaways:
    in `qwenvl/train/trainer.py`, `attn_implementation="sdpa"` in `train_qwen.py`.
 5. vLLM serving of adapters: `--enable-lora --max-lora-rank 32` (default rank cap is 16)
    with `--lora-modules name=path`; base + all checkpoints servable simultaneously.
+6. **GENERALIZATION CAVEAT (2026-08-21)**: the 46.7% figure is SAME-character held-out. On a
+   fresh character dump (`vlm_dump_debias_cloth_cmp`, 1779 pairs) the adapter reached only
+   **23.1% consistency / 88.1% slot-A**, with 99.6% of inconsistent pairs picking their own
+   slot A both times — the pretrained "A"-token prior is largely retained, not erased (text
+   quality did improve: observe/reason cite geometry instead of template phrases). Root cause
+   per the resolution note below: the prior lives on the answer token, which letter-based SFT
+   barely reaches.
 
 Env note: peft 0.20 installed into conda `Qwen3VL`; training runs in the same env as vLLM
 (transformers 5.14.1 works with the framework after the two patches above).
+
+### 2026-08-21 — color confound: "slot-A bias" is a BUNDLE (position + letter + color) — RESOLVED same day: it's the "A"-token prior
+
+In the cloth dataset, **A ≡ red-orange in every call of both directions** (img0 overview tints
+slot A red-orange, slot B cyan; assignment flips with the swap). So "93% slot-A wins" is
+identically "93% red-orange wins" — the swap test permutes position, letter, and color TOGETHER
+and cannot attribute the bias to any one factor. All slot-A measurements above (and the
+`observe`-field flip) are bundle measurements.
+
+- **A color prior is plausible a priori**: visual-prompting/grounding pretraining data
+  overwhelmingly uses RED to mark the referent of interest (red circle/box = "the thing we're
+  discussing"). "Red-orange = the marked/salient one" may be better grounded in the 4B's
+  training data than abstract position.
+- **Counter-evidence**: the §1 symptom predates tinting (letter-only labels) → a position/letter
+  bias exists without color. But the tinted-cloth 93% figure could be position + color STACKING.
+- Kimi's 91.9% consistency under the SAME tint scheme proves color isn't determinative for a
+  strong model — it does NOT exonerate the 4B.
+- **The SFT run is NOT invalidated**: color is perfectly collinear with slot in the dataset, so
+  order-balanced labels give zero net gradient to ANY slot-correlated feature — the training
+  cancels the whole bundle. What's lost is diagnostic granularity: can't tell which factor was
+  cancelled, and robustness under a DIFFERENT color assignment (e.g. A=cyan) is unverified.
+- Render facts (md5-verified, pair {0,3}): solo grids are UNTINTED and byte-identical across
+  directions (same render, swapped slot position); only img0 (overview) carries tint and is
+  re-rendered per direction with A/B colors flipped.
+
+**RESOLUTION (2026-08-21, AutoLOD randomized-color test — color hypothesis FALSIFIED).**
+The addon landed `_draw_compare_colors` — a crc32-keyed per-pair slot→color mapping
+(deterministic per pair/direction for distillation reuse, ~50/50 warm/cool for slot A across
+the dataset, directions independent, per-part exposure balanced) — and reran 4B+LoRA
+(dump `vlm_dump_debias_cloth_cmp2`, 521 calls / 261 pairs; full details in
+`/mnt/e/Git/AutoLOD/.codebuddy/knowledge/vlm_part_classifier.md`):
+
+- Slot A received the warm color 50.7% of calls (mechanism works), but **warm-color win rate
+  52.0% ≈ chance**, while **slot-A win rate was UNCHANGED at 88.3%**; swap-consistency 23.5%;
+  **199/199 = 100% of inconsistent pairs picked their own slot A.**
+- Only 5/542 replies mention a color word; `observe` stays slot-anchored.
+- **Conclusion: the prior sits on the "A" ANSWER TOKEN (text/decoder channel), not on visual
+  salience — the 4B effectively does not read the highlight colors.** The 2×2 color×order
+  dataset design is moot for this model class: color carries no signal to cancel. (Keep
+  color-balancing anyway as hygiene for stronger models that DO read color.)
+- Implication for training: **further SFT on the A/B-letter payload format is likely
+  ineffective** — balanced labels can only cancel a signal the loss can reach, and the
+  surviving prior lives in the decoder's letter-token logits.
+- Next levers (replacing the 2×2), cheapest first:
+  1. **Answer-by-color/description**: require `"more_important": "the red-orange one"` and
+     parse back to the slot — forces the verdict through the visual channel, which is
+     measured UNBIASED (52% warm-win ≈ chance).
+  2. **Neutral random labels**: rename slots to random words (Part KITE / Part MOSS) per
+     call, eliminating the letter prior the decoder latches onto.
 
 ---
 
@@ -147,7 +207,11 @@ Env note: peft 0.20 installed into conda `Qwen3VL`; training runs in the same en
 3. **Ground labels perceptually.** Color-highlight the parts (red vs blue) in every render and
    refer to them **by color**, not letters — color binds to pixels, letters bind to the language
    prior. Keep both descriptions structurally parallel; interleave views A,B,A,B… instead of
-   all-A-then-all-B to reduce chunk-level primacy.
+   all-A-then-all-B to reduce chunk-level primacy. CAVEAT (2026-08-21, RESOLVED): for the 4B
+   this does NOT work as stated — the model ignores the highlight colors entirely (52% warm-win
+   ≈ chance; 5/542 replies mention color) and keys on the "A" token instead. If you use colors,
+   the variant that forces the visual channel is **answer-by-color** ("the red-orange one"),
+   not letter labels over tinted images.
 4. **Evidence-before-verdict output format.** Require "describe part 1 → describe part 2 → then
    verdict", so the verdict conditions on generated observations. Verdict-first-then-justify is
    the worst structure.
