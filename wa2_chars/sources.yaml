@@ -1,0 +1,28 @@
+# WA2 script-text sources. Personal local use only — never commit or redistribute fetched content.
+# raw/ is gitignored.
+
+github_repos:
+  # Extended Edition Special Contents side stories (mix = bilingual, or = original)
+  - url: https://github.com/xhyf2666/WhiteAlbum2SpecialCHS
+    dest: raw/github/WhiteAlbum2SpecialCHS
+    include_globs: ["scripts/**/*"]
+
+zhihu_articles:
+  # Column: 白色相簿2中文文本 — https://www.zhihu.com/column/c_2056818189317755098
+  # Zhihu blocks anonymous fetch (403). Two options:
+  #   1. Export browser cookie for zhihu.com into zhihu_cookie.txt (Netscape or header string)
+  #      and run: python scripts/fetch_sources.py --zhihu-cookie zhihu_cookie.txt
+  #   2. Manually copy each article's full text into raw/_manual/<name>.txt
+  # Known article URLs (extend as discovered):
+  - name: cc_1
+    url: https://zhuanlan.zhihu.com/p/2056832856480126739   # CC 提取文本（1）
+  - name: cc_chiaki_2
+    url: https://zhuanlan.zhihu.com/p/2056838393548611878   # 千晶线 提取文本（2）
+  - name: koharu_2
+    url: https://zhuanlan.zhihu.com/p/2056834751638528546   # 小春线 提取文本（2）
+  - name: coda_tokino_1
+    url: https://zhuanlan.zhihu.com/p/2056867593701663219   # 时之魔法 提取文本（1）
+  - name: coda_tokino_2
+    url: https://zhuanlan.zhihu.com/p/2056866465995872090   # 时之魔法 提取文本（2）
+
+manual_dir: raw/_manual

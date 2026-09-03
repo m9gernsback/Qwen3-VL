@@ -33,6 +33,17 @@ DEBIAS_CMP = {
     "data_path": "",
 }
 
+# WA2 character role-play LoRA datasets (text-only; system prompt + multi-turn).
+WA2_TOUMA = {
+    "annotation_path": "/mnt/e/GitHub/Qwen3-VL/wa2_chars/data/touma_train.json",
+    "data_path": "",
+}
+
+WA2_SETSUNA = {
+    "annotation_path": "/mnt/e/GitHub/Qwen3-VL/wa2_chars/data/setsuna_train.json",
+    "data_path": "",
+}
+
 data_dict = {
     "cambrian_737k": CAMBRIAN_737K,
     "cambrian_737k_pack": CAMBRIAN_737K_PACK,
@@ -40,6 +51,8 @@ data_dict = {
     "clevr_mc": CLEVR_MC,
     "videochatgpt": VIDEOCHATGPT,
     "debias_cmp": DEBIAS_CMP,
+    "wa2_touma": WA2_TOUMA,
+    "wa2_setsuna": WA2_SETSUNA,
 }
 
 

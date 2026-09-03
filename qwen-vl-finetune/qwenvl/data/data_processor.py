@@ -157,6 +157,10 @@ def _build_messages(item: Dict[str, Any], base_path: Path) -> List[Dict[str, Any
 
     messages = []
     for turn in item["conversations"]:
+        if turn["from"] == "system":
+            # System prompt: text-only, stays loss-masked downstream
+            messages.append({"role": "system", "content": [{"type": "text", "text": turn["value"]}]})
+            continue
         role = "user" if turn["from"] == "human" else "assistant"
         text: str = turn["value"]
 

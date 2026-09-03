@@ -21,3 +21,11 @@ qwen-vl-finetune/output/
 # Python cache
 __pycache__/
 *.pyc
+# WA2 character LoRA: scraped raw text (copyrighted, local-only) + generated data
+wa2_chars/raw/
+wa2_chars/data/*
+# ...but keep hand-curated source inputs under version control
+!wa2_chars/data/facts_*.md
+!wa2_chars/data/eval_probes.json
+wa2_chars/train/output*/
+wa2_chars/adapter*/
