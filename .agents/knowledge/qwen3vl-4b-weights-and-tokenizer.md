@@ -41,7 +41,7 @@ Physical layout (3 parts):
 
 This checkpoint (measured):
 - 2 shards; shard 1 = 4.97 GB, 231 tensors; **713 tensors total, ALL BF16** (2 bytes/param).
-- Contents = pure weights, named by module path (matches CODEBUDDY.md architecture):
+- Contents = pure weights, named by module path (matches AGENTS.md architecture):
   `model.language_model.embed_tokens.weight` `[151936, 2560]`, per-layer
   `input_layernorm` / `mlp.{gate,up,down}_proj` / attention `q/k/v/o_proj`, plus (shard 2)
   the vision tower `model.visual.*`, the merger, and `lm_head`.

@@ -83,7 +83,7 @@ Sweet spots:
 - Instruct vs Thinking are **separate checkpoints with separate weights**
   (`Qwen3-VL-8B-Instruct-FP8` ≠ `Qwen3-VL-8B-Thinking-FP8`); not a runtime toggle.
   Download each variant you want.
-- MoE caveat from CODEBUDDY.md (no DeepSpeed ZeRO-3, no load-balancing loss) is a
+- MoE caveat from AGENTS.md (no DeepSpeed ZeRO-3, no load-balancing loss) is a
   *training* constraint — irrelevant to FP8 inference of the dense 8B.
 
 ### Verified run: 8B-Instruct-FP8 on the RTX 5080 (2026-08-19, vLLM 0.25.1)

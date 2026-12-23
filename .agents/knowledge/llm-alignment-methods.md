@@ -187,7 +187,7 @@ W' = W + ΔW = W + B·A,   B ∈ R^{d×r}, A ∈ R^{r×k},   r ≪ min(d,k)   (r
 - Rank limits expressivity: fine for style/format/task adaptation; insufficient for fixes needing
   large weight shifts.
 - In this repo: `--lora_enable` (qwen-vl-finetune) freezes everything and injects adapters into
-  attention `q/k/v/o_proj` (see CODEBUDDY.md) — the vehicle for the order-balanced-pairs position
+  attention `q/k/v/o_proj` (see AGENTS.md) — the vehicle for the order-balanced-pairs position
   bias fix at a few hundred pairs of data cost on a 16 GB GPU.
 
 ---

@@ -38,7 +38,7 @@ index.json ──▶ which shard holds each name ──────────�
   (`total_size = 8,875,631,616` = 8.88 GB). Lets vLLM open the right shard per param.
 - Load = for each param slot, look up the same name in safetensors, read bytes via header
   `data_offsets`, check shape, copy in. **Tensor names are the glue.**
-- This mirrors CODEBUDDY.md's note that the finetune framework "selects the model class by
+- This mirrors AGENTS.md's note that the finetune framework "selects the model class by
   string-matching the checkpoint name" — name/config picks the code; code defines architecture.
 - You could NOT reconstruct architecture from safetensors alone (only a flat list of named tensors).
 

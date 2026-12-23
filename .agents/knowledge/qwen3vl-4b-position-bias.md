@@ -54,7 +54,7 @@ highlight colors at all. See the color-falsification note below.
   representation is more salient at the verdict position.
 - **The evidence term scales with model capability**: at 4B, with multi-view images of subtle
   geometry, visual evidence is too weak/noisy to override the prior. (Low `max_pixels` starves it
-  further — see Image → Token Accounting in CODEBUDDY.md.)
+  further — see Image → Token Accounting in AGENTS.md.)
 - **Greedy decoding makes a tilt look absolute**: a 55/45 logit preference becomes 100% of
   outputs under argmax. The underlying bias is usually weaker than it appears.
 
@@ -203,7 +203,7 @@ the dataset, directions independent, per-part exposure balanced) — and reran 4
    Averaging cancels the position term, leaving the evidence term. With local offline vLLM:
    append each candidate completion (`... the more important part is A`) to the prompt and score
    it with `prompt_logprobs` — 4 forward passes per decision, no sampling. (Remember
-   `VLLM_USE_V2_MODEL_RUNNER=0` under WSL2, per CODEBUDDY.md.)
+   `VLLM_USE_V2_MODEL_RUNNER=0` under WSL2, per AGENTS.md.)
 3. **Ground labels perceptually.** Color-highlight the parts (red vs blue) in every render and
    refer to them **by color**, not letters — color binds to pixels, letters bind to the language
    prior. Keep both descriptions structurally parallel; interleave views A,B,A,B… instead of
